@@ -17,6 +17,8 @@
   <ItemGroup>
     <!-- Añade las referencias al juego y arma el zip del mod al compilar -->
     <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.1.1" />
+    <!-- SMAPI ya trae Newtonsoft.Json: solo se usa para compilar, no va en el zip -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <ItemGroup>
