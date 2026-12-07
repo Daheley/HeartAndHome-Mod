@@ -1,0 +1,19 @@
+name: Compilar mods
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      # Instala .NET 6 y crea una carpeta de juego con las referencias:
+      # así el mod se compila sin tener el juego instalado.
+      - name: Preparar el entorno
+        uses: Pathoschild/SMAPI-ModBuildWorkflow/add-build-environment@v1
+
+      - name: Compilar
+        run: dotnet build --configuration Release
+
+      - name: Guardar los zip
+        uses: Pathoschild/SMAPI-ModBuildWorkflow/upload-release-artifacts@v1
