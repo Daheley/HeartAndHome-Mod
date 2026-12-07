@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ModDePrueba</AssemblyName>
+    <Version>0.1.0</Version>
+    <!-- IHHApi expone el tipo Harmony -->
+    <EnableHarmony>true</EnableHarmony>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.1.1" />
+    <!-- Private=false: no se copia HeartAndHome.dll, SMAPI ya lo tiene cargado -->
+    <ProjectReference Include="../HeartAndHome.csproj" Private="false" />
+  </ItemGroup>
+</Project>

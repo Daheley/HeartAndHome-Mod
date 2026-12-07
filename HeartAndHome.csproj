@@ -6,7 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>HeartAndHome</AssemblyName>
     <Version>0.10.0</Version>
+    <EnableHarmony>true</EnableHarmony>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- El mod de prueba es un mod aparte, con su propio proyecto -->
+    <Compile Remove="ModDePrueba/**" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- Añade las referencias al juego y arma el zip del mod al compilar -->

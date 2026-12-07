@@ -7,6 +7,12 @@ public sealed class ModEntry : Mod
 {
     public override void Entry(IModHelper helper)
     {
+        // Las API de otros mods solo se pueden pedir cuando todos han cargado.
+        helper.Events.GameLoop.GameLaunched += (_, _) => this.Connect();
+    }
+
+    private void Connect()
+    {
         var hh = Helper.ModRegistry.GetApi<IHHApi>("HeartAndHome.Core");
         if (hh is null)
         {

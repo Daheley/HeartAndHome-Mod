@@ -27,7 +27,7 @@ public interface IHHApi
     /// <summary>Un solo Harmony para toda la familia de mods.</summary>
     Harmony Harmony { get; }
 
-    /// <summary>Cada mod llama a esto una vez, en su Entry.</summary>
+    /// <summary>Cada mod llama a esto una vez, en el evento GameLaunched.</summary>
     void Register(IHHModule module);
 
     /// <summary>Ajusta el máximo de hijos. Lo usa More Than Two.</summary>

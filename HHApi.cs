@@ -5,7 +5,8 @@ using StardewModdingAPI;
 
 namespace HeartAndHome;
 
-internal sealed class HHApi : IHHApi
+// Debe ser pública: SMAPI no entrega a otros mods una API de tipo no público.
+public sealed class HHApi : IHHApi
 {
     private readonly IMonitor Monitor;
     private readonly HHModuleRegistry Modules;

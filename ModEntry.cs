@@ -1,4 +1,4 @@
-using HeartAndHome.Api;
+using HeartAndHome.Compatibility;
 using HeartAndHome.Framework;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;

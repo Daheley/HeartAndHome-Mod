@@ -47,7 +47,14 @@ public sealed class HHContentEngine
             if (id == "HeartAndHome.Core") continue;
             if (!mod.Manifest.Dependencies.Any(d => d.UniqueID == "HeartAndHome.Core")) continue;
 
-            this.ReadFile(Path.Combine(mod.Manifest.DirectoryPath, "content.json"), id);
+            // La API pública de SMAPI no da la carpeta de otro mod, así que se lee por reflexión.
+            if (mod.GetType().GetProperty("DirectoryPath")?.GetValue(mod) is not string folder)
+            {
+                this.Monitor.Log($"{id}: no se pudo localizar su carpeta, se ignora su content.json.", LogLevel.Warn);
+                continue;
+            }
+
+            this.ReadFile(Path.Combine(folder, "content.json"), id);
         }
 
         this.Monitor.Log($"Contenido: {this.Patches.Count} cambios, {this.ShopItems.Count} muebles, {this.Festivals.Count} festivales.", LogLevel.Info);

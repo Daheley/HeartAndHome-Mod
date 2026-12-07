@@ -13,7 +13,9 @@ jobs:
         uses: Pathoschild/SMAPI-ModBuildWorkflow/add-build-environment@v1
 
       - name: Compilar
-        run: dotnet build --configuration Release
+        run: |
+          dotnet build HeartAndHome.csproj --configuration Release
+          dotnet build ModDePrueba/ModDePrueba.csproj --configuration Release
 
       - name: Guardar los zip
         uses: Pathoschild/SMAPI-ModBuildWorkflow/upload-release-artifacts@v1
