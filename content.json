@@ -1,0 +1,13 @@
+{
+  // El content.json de un mod de HH. El corredor lo lee al arrancar y lo aplica.
+  "changes": [
+    {
+      "action": "Edit",
+      "target": "Data/Events/Farm",
+      "entries": {
+        "hh.test.reveal": "none/-1000/-1000/0/0/0/0/0 0/0 0/0 0/0 0/6000/skippable/pause 500/message \"{{i18n:hh.test.reveal}}\"/end"
+      },
+      "when": { "flag": "heartandhome.pregnant" }
+    }
+  ]
+}
