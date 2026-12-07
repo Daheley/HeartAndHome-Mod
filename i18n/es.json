@@ -1,4 +1,6 @@
 {
+  "hh.catalog.exit": "Salir",
+  "hh.catalog.empty": "Todavía no hay muebles en esta categoría.",
   "hh.test.reveal": "Hay algo nuevo en esta casa.",
   "hh.module.loaded": "Módulo conectado: {{id}}",
   "hh.error.noheartandhome": "Este mod necesita Heart & Home 0.10 o superior."

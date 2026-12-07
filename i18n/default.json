@@ -1,4 +1,6 @@
 {
+  "hh.catalog.exit": "Leave",
+  "hh.catalog.empty": "There is no furniture in this category yet.",
   "hh.test.reveal": "There is something new in this house.",
   "hh.module.loaded": "Module connected: {{id}}",
   "hh.error.noheartandhome": "This mod requires Heart & Home 0.10 or higher."

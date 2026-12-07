@@ -1,0 +1,13 @@
+{
+  "Name": "[HH] Dream Home Furniture",
+  "Author": "Daheley",
+  "Version": "0.1.0",
+  "Description": "Muebles nuevos para Heart & Home.",
+  "UniqueID": "HH.DHF",
+  "EntryDll": "DreamHomeFurniture.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": [],
+  "Dependencies": [
+    { "UniqueID": "HeartAndHome.Core", "MinimumVersion": "0.10.0" }
+  ]
+}

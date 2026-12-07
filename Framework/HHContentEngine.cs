@@ -22,6 +22,7 @@ public sealed class HHContentEngine
     private readonly List<HHShopItem> ShopItems = new();
     private readonly List<HHFestival> Festivals = new();
     private readonly Dictionary<string, Func<string>> Tokens = new();
+    private readonly List<HHCatalog> CatalogList = new();
 
     public HHContentEngine(IModHelper helper, IMonitor monitor, Func<HHData> getData)
     {
@@ -29,6 +30,12 @@ public sealed class HHContentEngine
         this.Monitor = monitor;
         this.GetData = getData;
     }
+
+    /// <summary>Las secciones declaradas por los mods.</summary>
+    public IReadOnlyList<HHCatalog> Catalogs => this.CatalogList;
+
+    /// <summary>Si hay algo a la venta ahora mismo en esa tienda.</summary>
+    public bool HasItems(string shop) => this.ShopItems.Any(i => i.Shop == shop && this.Matches(i.When));
 
     /// <summary>Un módulo publica un dato de la partida para usarlo como {{HH:nombre}}.</summary>
     public void RegisterToken(string name, Func<string> value) => this.Tokens[name] = value;
@@ -57,6 +64,12 @@ public sealed class HHContentEngine
             this.ReadFile(Path.Combine(folder, "content.json"), id);
         }
 
+        // Si el juego ya había cargado alguno de estos assets, debe pedirlo de nuevo.
+        foreach (var patch in this.Patches)
+            if (patch.Target.Length > 0) this.Invalidate(patch.Target);
+        if (this.ShopItems.Count > 0 || this.CatalogList.Count > 0) this.Invalidate("Data/Shops");
+        if (this.Festivals.Count > 0) this.Invalidate("Data/PassiveFestivals");
+
         this.Monitor.Log($"Contenido: {this.Patches.Count} cambios, {this.ShopItems.Count} muebles, {this.Festivals.Count} festivales.", LogLevel.Info);
     }
 
@@ -81,6 +94,7 @@ public sealed class HHContentEngine
         foreach (var patch in file.Changes ?? new()) this.Add(patch, owner, dir, this.Patches);
         foreach (var item in file.ShopItems ?? new()) this.Add(item, owner, dir, this.ShopItems);
         foreach (var festival in file.Festivals ?? new()) this.Add(festival, owner, dir, this.Festivals);
+        foreach (var catalog in file.Catalogs ?? new()) this.Add(catalog, owner, dir, this.CatalogList);
 
         // Paquetes de diseños: una carpeta con varios content.json dentro.
         if (file.Include is not null)
@@ -140,11 +154,21 @@ public sealed class HHContentEngine
             }
         }
 
-        if (this.ShopItems.Count > 0 && e.NameWithoutLocale.IsEquivalentTo("Data/Shops"))
+        if ((this.ShopItems.Count > 0 || this.CatalogList.Count > 0) && e.NameWithoutLocale.IsEquivalentTo("Data/Shops"))
         {
             e.Edit(asset =>
             {
                 var shops = asset.AsDictionary<string, ShopData>().Data;
+
+                // Cada categoría de una sección es una tienda nueva.
+                foreach (var category in this.CatalogList.SelectMany(c => c.Categories))
+                {
+                    shops[category.Id] = new ShopData
+                    {
+                        Owners = new() { new ShopOwnerData { Name = "AnyOrNone" } },
+                        Items = new(),
+                    };
+                }
                 foreach (var item in this.ShopItems)
                 {
                     if (!this.Matches(item.When)) continue;
@@ -195,7 +219,19 @@ public sealed class HHContentEngine
     private Texture2D ReadTexture(string path)
     {
         using var stream = File.OpenRead(path);
-        return Texture2D.FromStream(Game1.graphics.GraphicsDevice, stream);
+        var texture = Texture2D.FromStream(Game1.graphics.GraphicsDevice, stream);
+
+        // El juego espera la transparencia "premultiplicada"; un PNG normal no la trae así.
+        var pixels = new Microsoft.Xna.Framework.Color[texture.Width * texture.Height];
+        texture.GetData(pixels);
+        for (var i = 0; i < pixels.Length; i++)
+        {
+            var p = pixels[i];
+            pixels[i] = Microsoft.Xna.Framework.Color.FromNonPremultiplied(p.R, p.G, p.B, p.A);
+        }
+        texture.SetData(pixels);
+
+        return texture;
     }
 
     private Dictionary<string, string> ReadEntries(HHContentPatch patch)

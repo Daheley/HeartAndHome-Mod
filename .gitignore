@@ -1,0 +1,4 @@
+# Archivos que genera la compilación
+bin/
+obj/
+_releases/

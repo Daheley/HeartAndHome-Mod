@@ -16,6 +16,7 @@ jobs:
         run: |
           dotnet build HeartAndHome.csproj --configuration Release
           dotnet build ModDePrueba/ModDePrueba.csproj --configuration Release
+          dotnet build DreamHomeFurniture/DreamHomeFurniture.csproj --configuration Release
 
       - name: Guardar los zip
         uses: Pathoschild/SMAPI-ModBuildWorkflow/upload-release-artifacts@v1

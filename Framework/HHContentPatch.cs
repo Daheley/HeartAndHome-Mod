@@ -10,6 +10,9 @@ public sealed class HHContentFile
     public List<HHShopItem>? ShopItems { get; set; }
     public List<HHFestival>? Festivals { get; set; }
 
+    /// <summary>Secciones propias en el mostrador de Robin.</summary>
+    public List<HHCatalog>? Catalogs { get; set; }
+
     /// <summary>Carpeta con más content.json dentro (paquetes de diseños).</summary>
     public string? Include { get; set; }
 }
@@ -66,6 +69,20 @@ public sealed class HHShopItem : HHOwned
     public string Shop { get; set; } = "Carpenter";
     public string Item { get; set; } = "";
     public int Price { get; set; }
+}
+
+/// <summary>Una sección en el mostrador de Robin, dividida en categorías.</summary>
+public sealed class HHCatalog : HHOwned
+{
+    public string Label { get; set; } = "";
+    public List<HHCategory> Categories { get; set; } = new();
+}
+
+public sealed class HHCategory
+{
+    /// <summary>Id de la tienda de esta categoría: se usa en "shopItems".</summary>
+    public string Id { get; set; } = "";
+    public string Label { get; set; } = "";
 }
 
 public sealed class HHFestival : HHOwned

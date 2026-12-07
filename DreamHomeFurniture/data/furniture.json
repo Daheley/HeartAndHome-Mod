@@ -1,0 +1,9 @@
+{
+  // Cada línea es un mueble. Los datos van separados por "/" y en este orden:
+  // nombre interno / tipo / tamaño del dibujo / espacio que ocupa / rotaciones /
+  // precio / dónde se puede poner (-1 = lo normal) / nombre visible /
+  // posición del dibujo / imagen
+  "HH.DHF.Bath_Tub": "HH.DHF.Bath_Tub/other/2 2/2 1/1/500/-1/Bañera de roble/0/Mods\\HH.DHF\\Furniture",
+  "HH.DHF.Kitchen_Island": "HH.DHF.Kitchen_Island/table/2 2/2 1/1/750/-1/Isla de cocina/2/Mods\\HH.DHF\\Furniture",
+  "HH.DHF.Kids_Shelf": "HH.DHF.Kids_Shelf/bookcase/1 2/1 1/1/320/-1/Estante de cuentos/4/Mods\\HH.DHF\\Furniture"
+}

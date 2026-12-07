@@ -1,0 +1,39 @@
+{
+  "changes": [
+    {
+      // 1. Los dibujos.
+      "action": "Load",
+      "target": "Mods/HH.DHF/Furniture",
+      "fromFile": "data/furniture.png"
+    },
+    {
+      // 2. La ficha de cada mueble.
+      "action": "Edit",
+      "target": "Data/Furniture",
+      "fromFile": "data/furniture.json"
+    }
+  ],
+  // 3. La sección propia en el mostrador de Robin, con sus categorías.
+  "catalogs": [
+    {
+      "label": "Dream Home Furniture",
+      "categories": [
+        { "id": "HH.DHF_Bano", "label": "Baño" },
+        { "id": "HH.DHF_Cocina", "label": "Cocina" },
+        { "id": "HH.DHF_Sala", "label": "Sala" },
+        { "id": "HH.DHF_Comedor", "label": "Comedor" },
+        { "id": "HH.DHF_Ninos", "label": "Niños" },
+        { "id": "HH.DHF_Habitacion", "label": "Habitación" },
+        { "id": "HH.DHF_Recreacion", "label": "Recreación" },
+        { "id": "HH.DHF_Animales", "label": "Animales" },
+        { "id": "HH.DHF_Exterior", "label": "Exterior" }
+      ]
+    }
+  ],
+  // 4. Qué se vende en cada categoría. "(F)" significa "esto es un mueble".
+  "shopItems": [
+    { "shop": "HH.DHF_Bano", "item": "(F)HH.DHF.Bath_Tub", "price": 500 },
+    { "shop": "HH.DHF_Cocina", "item": "(F)HH.DHF.Kitchen_Island", "price": 750 },
+    { "shop": "HH.DHF_Ninos", "item": "(F)HH.DHF.Kids_Shelf", "price": 320 }
+  ]
+}

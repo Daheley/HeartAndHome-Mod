@@ -36,6 +36,7 @@ public sealed class ModEntry : Mod
 
         // 5. Un solo Harmony para todos los parches de la familia HH.
         HarmonyPatches.ApplyAll(this.ModManifest.UniqueID, Monitor);
+        CatalogMenu.Apply(this.ModManifest.UniqueID, helper, Content, Monitor);
 
         Monitor.Log($"Heart & Home {this.ModManifest.Version} arrancado.", LogLevel.Info);
     }
