@@ -1,0 +1,10 @@
+{
+  "Name": "Heart & Home",
+  "Author": "Daheley",
+  "Version": "0.10.0",
+  "Description": "Corredor de los mods de Heart & Home: API, datos, eventos y parches compartidos.",
+  "UniqueID": "HeartAndHome.Core",
+  "EntryDll": "HeartAndHome.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": []
+}
