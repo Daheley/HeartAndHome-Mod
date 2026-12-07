@@ -40,8 +40,6 @@ public sealed class ModEntry : Mod
         Monitor.Log($"Heart & Home {this.ModManifest.Version} arrancado.", LogLevel.Info);
     }
 
-        Monitor.Log($"Heart & Home {this.ModManifest.Version} arrancado.", LogLevel.Info);
-    }
 
     // Los mods piden la API con:
     //   Helper.ModRegistry.GetApi<IHHApi>("HeartAndHome.Core")
