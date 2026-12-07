@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Todos los zip de los mods se juntan en esta carpeta al compilar. -->
+    <ModZipPath>$(MSBuildThisFileDirectory)/_releases</ModZipPath>
+  </PropertyGroup>
+</Project>
